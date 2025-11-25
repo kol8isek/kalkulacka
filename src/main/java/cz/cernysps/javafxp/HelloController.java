@@ -14,6 +14,7 @@ import java.util.ResourceBundle;
 public class HelloController implements Initializable {
     private int cislo1;
     private char matOperace;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
@@ -28,7 +29,7 @@ public class HelloController implements Initializable {
                     onBtnTlacitko(str);
                 }
             });
-            gridPane.add(button, (i - 1) % 3, 1+ (i - 1) / 3);
+            gridPane.add(button, (i - 1) % 3, 1 + (i - 1) / 3);
         }
 
     }
@@ -40,8 +41,8 @@ public class HelloController implements Initializable {
     @FXML
     private GridPane gridPane;
 
-    void onBtnTlacitko(String str){
-    String display =  displayLabel.getText();
+    void onBtnTlacitko(String str) {
+        String display = displayLabel.getText();
         if (display.equals("0")) {
             displayLabel.setText(str);
         } else {
@@ -49,17 +50,19 @@ public class HelloController implements Initializable {
         }
 
     }
+
     @FXML
     void onBtnOperace(ActionEvent event) {
-    cislo1 = Integer.valueOf(displayLabel.getText());
-    matOperace=((Button) event.getSource()).getText().charAt(0);
+        cislo1 = Integer.valueOf(displayLabel.getText());
+        matOperace = ((Button) event.getSource()).getText().charAt(0);
         displayLabel.setText("0");
     }
 
     @FXML
     void onBtnSmaz(ActionEvent event) {
-    displayLabel.setText("0");
+        displayLabel.setText("0");
     }
+
     @FXML
     void onBtnRovnase(ActionEvent event) {
         if (matOperace == '+') {
@@ -75,8 +78,12 @@ public class HelloController implements Initializable {
         } else if (matOperace == '/') {
             int vysledek = cislo1 / Integer.valueOf(displayLabel.getText());
             displayLabel.setText(String.valueOf(vysledek));
-        }
+        } else if (matOperace == '%') {
+            int cislo = cislo1 / Integer.valueOf(displayLabel.getText());
+            int vysledek = cislo1 % Integer.valueOf(displayLabel.getText());
+            displayLabel.setText(String.valueOf(cislo) + " zb "   +String.valueOf(vysledek));
 
+        }
     }
 }
 
